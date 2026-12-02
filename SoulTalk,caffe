@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoulTalk Books Café · Your Mood, Your Choice</title>
+<style>
+:root{
+--cream:#f5efe0;
+--cream2:#fbf7ec;
+--green:#1f3a2e;
+--sage:#9db08a;
+--sage-l:#dfe6d0;
+--mute:#5d6b61;
+--line:#d8d6bd
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--cream);
+color:var(--green);
+font-family:Georgia,'Times New Roman',serif;
+line-height:1.6;
+padding-top:env(safe-area-inset-top,0px)
+}
+a{color:inherit}
+header{
+position:sticky;
+top:0;
+z-index:5;
+background:var(--cream);
+border-bottom:1px solid var(--line)
+}
+.nav{
+max-width:1000px;
+margin:0 auto;
+padding:10px 18px;
+display:flex;
+align-items:center;
+gap:14px;
+flex-wrap:wrap
+}
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+font-weight:bold;
+letter-spacing:.08em
+}
+nav{
+display:flex;
+gap:4px;
+flex-wrap:wrap;
+margin-inline-start:auto;
+font-family:system-ui,sans-serif;
+font-size:14px
+}
+nav a{
+padding:6px 10px;
+border-radius:99px;
+text-decoration:none
+}
+nav a.on,nav a:hover{background:var(--sage-l)}
+.cartb{background:var(--green);color:var(--cream)}
+main{
+max-width:1000px;
+margin:0 auto;
+padding:26px 18px 60px;
+min-height:70vh
+}
+.page{display:none}
+.page.on{display:block}
+h1{
+font-size:clamp(32px,7vw,56px);
+line-height:1.08;
+margin:6px 0 12px
+}
+h2{font-size:28px;margin:0 0 8px}
+.eyebrow{
+font:12px system-ui,sans-serif;
+letter-spacing:.18em;
+text-transform:uppercase;
+color:#5f7550
+}
+.lead{font-size:19px;color:var(--mute);max-width:640px}
+.btn{
+display:inline-block;
+background:var(--green);
+color:var(--cream);
+border:0;
+border-radius:99px;
+padding:12px 24px;
+font:600 15px system-ui,sans-serif;
+cursor:pointer;
+text-decoration:none
+}
+.btn.alt{
+background:transparent;
+color:var(--green);
+border:1.5px solid var(--green)
+}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn.ok{background:var(--sage);color:var(--green)}
+.hero{
+display:grid;
+gap:26px;
+align-items:center;
+margin-bottom:34px
+}
+@media(min-width:760px){
+.hero{grid-template-columns:1.2fr 1fr}
+}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{
+aspect-ratio:1;
+border-radius:18px;
+background:var(--sage-l);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:54px
+}
+.tile:nth-child(2){background:var(--sage)}
+.tile:nth-child(3){background:var(--green)}
+.tile{overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{
+background:var(--cream2);
+border:1px solid var(--line);
+border-radius:16px;
+padding:16px
+}
+.mood{
+text-align:start;
+font:inherit;
+color:inherit;
+cursor:pointer;
+transition:.2s
+}
+.mood:hover{border-color:var(--sage);transform:translateY(-2px)}
+.mood b{display:block;font-size:19px}
+.mood span{font-size:14px;color:var(--mute)}
+.mood .e{font-size:28px}
+.steps{display:flex;gap:6px;margin:6px 0 20px}
+.steps i{
+flex:1;height:4px;border-radius:9px;background:var(--line)
+}
+.steps i.on{background:var(--green)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.opt{
+border:1.5px solid var(--green);
+background:transparent;
+color:var(--green);
+border-radius:99px;
+padding:10px 20px;
+font:15px system-ui,sans-serif;
+cursor:pointer
+}
+.opt:hover{background:var(--sage-l)}
+.opt.on{background:var(--green);color:var(--cream)}
+.rec{display:flex;gap:14px}
+.rec .ph{
+flex:0 0 76px;
+height:76px;
+border-radius:12px;
+background:var(--sage-l);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px
+}
+.k{
+font:11px system-ui,sans-serif;
+letter-spacing:.14em;
+text-transform:uppercase;
+color:#5f7550
+}
+.rec h3,.bk h3{margin:2px 0;font-size:18px}
+.rec p,.bk p{margin:4px 0;font-size:15px;color:var(--mute)}
+.pr{font:600 14px system-ui,sans-serif}
+.cover{
+position:relative;
+overflow:hidden;
+flex:0 0 76px;
+height:114px;
+border-radius:3px 8px 8px 3px;
+background:var(--green);
+color:var(--cream);
+font-size:10px;
+font-weight:bold;
+padding:7px;
+display:flex;
+align-items:flex-end;
+box-shadow:0 4px 10px rgba(31,58,46,.25)
+}
+.cover img{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover
+}
+.cover.s{background:var(--sage);color:var(--green)}
+.bk{display:flex;gap:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+input[type=search]{
+flex:1;
+min-width:200px;
+padding:11px 16px;
+border-radius:99px;
+border:1.5px solid var(--line);
+background:var(--cream2);
+font:15px system-ui,sans-serif;
+color:var(--green)
+}
+.chip{
+border:1.5px solid var(--line);
+background:var(--cream2);
+color:var(--green);
+border-radius:99px;
+padding:8px 14px;
+font:13px system-ui,sans-serif;
+cursor:pointer
+}
+.chip.on{
+background:var(--green);
+color:var(--cream);
+border-color:var(--green)
+}
+.cart{
+margin-top:30px;
+background:var(--sage-l);
+border-radius:16px;
+padding:18px
+}
+.cart div.l{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:6px 0;
+border-bottom:1px solid var(--sage)
+}
+.note{
+font-size:13px;
+color:var(--mute);
+font-family:system-ui,sans-serif
+}
+.cols{display:grid;gap:20px}
+@media(min-width:760px){
+.cols{grid-template-columns:1fr 1fr}
+}
+.pill{
+display:inline-block;
+font:12px system-ui,sans-serif;
+background:var(--sage-l);
+border-radius:99px;
+padding:3px 10px
+}
+footer{
+background:var(--green);
+color:var(--cream);
+text-align:center;
+padding:26px 18px calc(26px + env(safe-area-inset-bottom,0px));
+font-size:15px
+}
+.brand svg{width:40px;height:40px}
+
+/* ===== Language switcher ===== */
+.lang{
+display:flex;
+gap:2px;
+margin-inline-start:auto;
+background:var(--sage-l);
+border-radius:99px;
+padding:3px;
+font:600 13px system-ui,sans-serif
+}
+.lang button{
+border:0;
+background:transparent;
+color:var(--green);
+border-radius:99px;
+padding:5px 12px;
+cursor:pointer;
+font:inherit
+}
+.lang button.on{background:var(--green);color:var(--cream)}
+nav{margin-inline-start:auto}
+@media(min-width:900px){nav{margin-inline-start:0}}
+
+/* ===== Arabic / RTL ===== */
+html[dir=rtl] body{
+font-family:'Geeza Pro','Segoe UI',Tahoma,'Noto Naskh Arabic',system-ui,serif;
+line-height:1.8
+}
+html[dir=rtl] .eyebrow,html[dir=rtl] .k{letter-spacing:0;text-transform:none}
+html[dir=rtl] .cover{border-radius:8px 3px 3px 8px;direction:ltr}
+html[dir=rtl] .en{direction:ltr;text-align:right}
+html[dir=rtl] .az{justify-content:flex-end}
+html[dir=rtl] h1{line-height:1.3}
+
+/* ===== A–Z filter ===== */
+.azwrap{margin:6px 0 14px}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.az .chip{min-width:34px;text-align:center;padding:6px 8px}
+.az .chip.none{opacity:.4}
+.az .chip.none.on{opacity:1}
+
+/* ===== Cart ===== */
+.cart div.l{flex-wrap:wrap;align-items:center}
+.qty{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font:14px system-ui,sans-serif}
+.qty .chip{padding:4px 10px}
+.incart{
+display:inline-block;
+margin-inline-start:6px;
+font:12px system-ui,sans-serif;
+background:var(--sage);
+border-radius:99px;
+padding:2px 9px
+}
+
+/* ===== Checkout / payment ===== */
+.co{margin-top:12px}
+.pay{display:grid;gap:8px;margin:10px 0}
+.pm{
+display:flex;
+align-items:center;
+gap:12px;
+background:var(--cream2);
+border:1.5px solid var(--line);
+border-radius:14px;
+padding:12px 14px;
+cursor:pointer;
+font-family:system-ui,sans-serif
+}
+.pm:hover{border-color:var(--sage)}
+.pm.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.pm input{accent-color:var(--green);width:18px;height:18px;margin:0}
+.pm .pi{font-size:24px}
+.pm .note{display:block}
+.pnote{min-height:22px;margin:8px 0 12px}
+.pnote.bad{color:#8a3b2a}
+
+/* ===== Reviews ===== */
+.rvf input,.rvf textarea{
+width:100%;
+display:block;
+margin:10px 0;
+padding:11px 16px;
+border-radius:14px;
+border:1.5px solid var(--line);
+background:var(--cream);
+font:15px system-ui,sans-serif;
+color:var(--green)
+}
+.rvf textarea{resize:vertical;min-height:96px}
+.rvfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rvh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rvt{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 10px;font-size:16px}
+.rva{display:flex;gap:8px;flex-wrap:wrap}
+.rva .chip.on{background:var(--green);color:var(--cream);border-color:var(--green)}
+.rps{margin-top:12px;display:grid;gap:8px}
+.rp{
+background:var(--sage-l);
+border-radius:12px;
+padding:10px 14px;
+margin-inline-start:14px
+}
+.rp p{margin:4px 0 0;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.rpf{margin-top:10px;margin-inline-start:14px}
+.rpf input,.rpf textarea{
+width:100%;
+display:block;
+margin:6px 0;
+padding:9px 14px;
+border-radius:12px;
+border:1.5px solid var(--line);
+background:var(--cream);
+font:14px system-ui,sans-serif;
+color:var(--green)
+}
+
+/* ===== Toast ===== */
+#toast{
+position:fixed;
+left:50%;
+bottom:calc(24px + env(safe-area-inset-bottom,0px));
+transform:translate(-50%,20px);
+background:var(--green);
+color:var(--cream);
+font:14px system-ui,sans-serif;
+padding:10px 18px;
+border-radius:99px;
+opacity:0;
+pointer-events:none;
+transition:.25s;
+z-index:20;
+max-width:90vw;
+text-align:center
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="brand" href="#home"><svg width="40" height="40" viewBox="0 0 240 240" role="img" aria-label="SoulTalk logo"><circle cx="120" cy="120" r="120" fill="#086978"/><text x="120" y="136" text-anchor="middle" font-family="Optima,'Gill Sans',system-ui,sans-serif" font-size="40" fill="#ffffff" textLength="210" lengthAdjust="spacingAndGlyphs">SOULTALK</text></svg>SOULTALK</a>
+<div class="lang" id="lang" role="group" aria-label="Language / اللغة">
+<button type="button" data-l="en" aria-label="English">EN</button>
+<button type="button" data-l="ar" aria-label="العربية">عربي</button>
+</div>
+<nav id="nav">
+<a href="#home" data-t="home">Home</a>
+<a href="#mood" data-t="mood">Mood</a>
+<a href="#shop" data-t="shop">Shop</a>
+<a href="#workshops" data-t="workshops">Workshops</a>
+<a href="#about" data-t="about">About</a>
+<a href="#contact" data-t="contact">Contact</a>
+<a href="#reviews" data-t="reviews">Reviews</a>
+<a href="#shop" class="cartb" id="cn">Cart (0)</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="page" id="home">
+<div class="hero">
+<div>
+<div class="eyebrow" data-t="h_eyebrow">Books · Drinks · Desserts · Workshops</div>
+<h1 data-t="h_title">Your Mood, Your Choice.</h1>
+<p class="lead" data-t="h_lead">
+SoulTalk is a books café in Janabiyah, Bahrain.
+Tell us how you feel, and we’ll match you with a book,
+a drink, a dessert and a workshop.
+</p>
+<a class="btn" href="#mood" data-t="h_btn1">Discover Your Mood</a>
+<a class="btn alt" href="#shop" data-t="h_btn2">Visit the shop</a>
+</div>
+
+<div class="tiles">
+<div class="tile"><img alt="A small figure reading on a bookshelf" src="https://i.ibb.co/SwTNNvm9/IMG-1798.jpg" style="object-position:center 100%"></div>
+<div class="tile"><img alt="Colourful bookshelves at SoulTalk" src="https://i.ibb.co/JRfSZ0DJ/IMG-1797.jpg" style="object-position:center 33%"></div>
+<div class="tile"><img alt="SoulTalk storefront with a coffee cup" src="https://i.ibb.co/HDyqxz2K/IMG-1796.jpg" style="object-position:center 100%"></div>
+<div class="tile"><img alt="A latte on a stack of books" src="https://i.ibb.co/93f1H013/IMG-1799.jpg" style="object-position:center 100%"></div>
+</div>
+</div>
+
+<div class="grid g3">
+<a class="card" href="#shop" style="text-decoration:none">
+<div class="k" data-t="h_c1k">Shop</div>
+<h3 data-t="h_c1h">Books for every feeling</h3>
+<p class="note" data-t="h_c1p">Browse, search and order online.</p>
+</a>
+
+<a class="card" href="#workshops" style="text-decoration:none">
+<div class="k" data-t="h_c2k">Workshops</div>
+<h3 data-t="h_c2h">Learn, write, connect</h3>
+<p class="note" data-t="h_c2p">Join an upcoming session.</p>
+</a>
+
+<a class="card" href="#about" style="text-decoration:none">
+<div class="k" data-t="h_c3k">About</div>
+<h3 data-t="h_c3h">More than a café</h3>
+<p class="note" data-t="h_c3p">Our story and our space.</p>
+</a>
+</div>
+</section>
+
+<section class="page" id="mood">
+<div class="eyebrow" data-t="m_eyebrow">Mood finder</div>
+<h2 data-t="m_h">How are you feeling?</h2>
+<div class="steps" id="steps"></div>
+<div id="mbody"></div>
+</section>
+
+<section class="page" id="shop">
+<div class="eyebrow" data-t="s_eyebrow">Online bookstore</div>
+<h2 data-t="s_h">The SoulTalk Shelf</h2>
+<div class="tools">
+<input type="search" id="q" placeholder="Search by title, author or category" data-tp="s_ph">
+</div>
+<div class="tools" id="cats"></div>
+<div class="azwrap"><div class="k" data-t="az_label">Browse by letter</div><div class="az" id="az" dir="ltr"></div></div>
+<div class="grid g2" id="books"></div>
+<div class="cart" id="cart"></div>
+</section>
+
+<section class="page" id="workshops">
+<div class="eyebrow" data-t="w_eyebrow">Workshops &amp; events</div>
+<h2 data-t="w_h">Upcoming this season</h2>
+<div class="grid g2" id="ws"></div>
+</section>
+
+<section class="page" id="about">
+<div class="eyebrow" data-t="a_eyebrow">About us</div>
+<h1 data-t="a_h">A place to pause, grow and belong.</h1>
+<p class="lead" data-t="a_lead">
+SoulTalk is a Bahraini books café that combines books,
+drinks, desserts, workshops and a relaxing atmosphere.
+It is a place for reading, relaxation, personal growth,
+belonging and meaningful connections.
+</p>
+
+<div class="grid g3" style="margin-top:20px">
+<div class="card">
+<h3 data-t="a1h">Not an ordinary café</h3>
+<p class="note" data-t="a1p">Every drink and dessert comes with a book to match your day.</p>
+</div>
+
+<div class="card">
+<h3 data-t="a2h">Not an ordinary bookstore</h3>
+<p class="note" data-t="a2p">We recommend by mood, not by bestseller list.</p>
+</div>
+
+<div class="card">
+<h3 data-t="a3h">A community</h3>
+<p class="note" data-t="a3p">Workshops and events that bring readers together.</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="contact">
+<div class="eyebrow" data-t="c_eyebrow">Visit us</div>
+<h2 data-t="c_h">Contact &amp; location</h2>
+
+<div class="cols">
+<div class="card">
+<h3 data-t="c_name">SoulTalk Books Café</h3>
+<p data-t="c_loc">Janabiyah, Bahrain</p>
+<p class="note" data-t="c_hours">
+Opening hours: [add hours here]<br>
+Phone / WhatsApp: [add number here]
+</p>
+
+<a class="btn sm"
+target="_blank"
+rel="noopener"
+href="https://www.google.com/maps/search/?api=1&query=SoulTalk+Books+Cafe+Janabiyah+Bahrain" data-t="c_map">
+Open in Google Maps
+</a>
+
+<p>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+·
+<a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+</p>
+</div>
+
+<div class="card" style="background:var(--sage-l)">
+<h3 data-t="c_hi_h">Come say hello</h3>
+<p data-t="c_hi_p">
+Scan the QR code in the café, pick your mood,
+and let us surprise you.
+</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="reviews">
+<div class="eyebrow" data-t="r_eyebrow">Reviews</div>
+<h2 data-t="r_h">What readers say</h2>
+<p class="lead" data-t="r_lead">Share your experience, like other comments or reply to them.</p>
+
+<form class="card rvf" id="rvf" novalidate>
+<h3 data-t="r_write">Write a review</h3>
+<input type="text" id="rvname" maxlength="40" autocomplete="name" data-tp="r_name" placeholder="Your name (optional)">
+<textarea id="rvtext" rows="4" maxlength="600" data-tp="r_text" placeholder="Write your comment here…"></textarea>
+<div class="rvfoot"><button class="btn" type="submit" data-t="r_post">Post</button><span class="note" id="rvmsg" role="status"></span></div>
+<p class="note" data-t="r_note">Demo: reviews are saved in this browser only.</p>
+</form>
+
+<h3 id="rvcount" style="margin:26px 0 12px"></h3>
+<div class="grid" id="rvlist"></div>
+</section>
+</main>
+
+<footer>
+<span data-t="f_1">SoulTalk Books Café · Janabiyah, Bahrain</span>
+<br>
+<em data-t="f_2">Your Mood, Your Choice.</em>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BOOKS=[
+['Eleanor Oliphant Is Completely Fine','Gail Honeyman','Fiction',5.5,1,'9780735220683','A quirky, funny and warm story about finding joy in small things.'],
+['Wintering','Katherine May','Self-care',6,1,'9781250295675','A gentle guide to resting through hard seasons.'],
+['The Comfort Book','Matt Haig','Self-care',5.5,1,'9781786896889','Short, kind notes to open on a heavy day.'],
+['Kitchen','Banana Yoshimoto','Fiction',4.5,1,'9780802142580','A soft, quiet novel about grief, food and healing.'],
+['A Man Called Ove','Fredrik Backman','Fiction',5.5,1,'9781476738024','A grumpy neighbour slowly lets people in.'],
+['Anxious People','Fredrik Backman','Fiction',5.5,0,'9781501160837','A failed robbery becomes a story about kindness.'],
+['The Alchemist','Paulo Coelho','Inspiration',4.5,1,'9780062315007','A fable about following your own path.'],
+['Untamed','Glennon Doyle','Memoir',6.5,1,'9781984801258','A memoir about listening to your inner voice.'],
+['Atomic Habits','James Clear','Self-growth',6.5,1,'9780735211292','Small steps that make big change stick.'],
+['The Midnight Library','Matt Haig','Fiction',5.5,1,'9780525559474','Every life you could have lived, one shelf at a time.'],
+['Sophie’s World','Jostein Gaarder','Philosophy',6,1,'9780374530716','Big questions turned into an adventure.'],
+['Letters to a Young Poet','Rainer Maria Rilke','Inspiration',3.5,1,'9780393310399','Calm letters about patience and creativity.']
+];
+
+const WS=[
+['Journaling Night','Write freely with prompts and calming music.','Thu 8 Apr 2027','7:00 PM',3,12,'✍️'],
+['SoulTalk Book Club','Read, share and talk about one book together.','Sat 17 Apr 2027','5:00 PM',0,20,'📚'],
+['Calm Reading Hour','Silent reading with tea and soft lighting.','Wed 5 May 2027','6:30 PM',2,15,'🕯️'],
+['Creative Writing Circle','Turn a feeling into a short story.','Sat 22 May 2027','4:00 PM',4,10,'🖋️']
+];
+
+const MOODS=[
+['Happy','😊','Keep the sparkle going.',0,'Light, witty and warm, it keeps your good mood company.',[['Vanilla Latte',1.8],['Iced Strawberry Matcha',2.2]],[['Cookie',1.5],['Strawberry Cheesecake',2.8]],[0,1]],
+['Sad','🌧️','Be gentle with yourself.',2,'Short, kind notes you can open anywhere when things feel heavy.',[['Hot Chocolate',1.9],['Iced Caramel Mocha',2.2]],[['Brownie',1.8],['Warm Date Pudding',2.8]],[2,1]],
+['Stressed','🌿','Take a deep breath.',1,'It gives you permission to slow down without guilt.',[['Chamomile Honey Tea',1.6],['Iced Lavender Lemonade',2]],[['Almond Biscotti',1.4],['Lemon Tart',2.6]],[2,0]],
+['Relaxed','🛋️','Stay in the calm.',3,'A quiet novel to sink into at your own pace.',[['Saffron Milk Tea',1.8],['Iced Peach Tea',2]],[['Madeleines',1.6],['Rose Cake Slice',2.8]],[2,1]],
+['Motivated','⚡','Let’s use that energy.',8,'Practical steps for turning energy into lasting habits.',[['Double Espresso',1.6],['Iced Spanish Latte',2.3]],[['Protein Bar',1.4],['Carrot Cake',2.8]],[3,1]],
+['Lonely','🤍','You’re not alone here.',4,'A story about how unexpected people can become your people.',[['Karak Chai',1.5],['Iced Cinnamon Latte',2.2]],[['Date Cookie',1.5],['Sticky Toffee Pudding',2.8]],[1,1]],
+['Curious','🔍','Follow the question.',9,'Between life and death, one endless “what if?”',[['Cardamom Coffee',1.8],['Iced Orange Cold Brew',2.3]],[['Pistachio Cookie',1.6],['Baklava Cheesecake',2.9]],[3,0]],
+['Looking for inspiration','✨','Something new is coming.',6,'A fable that nudges you toward your own path.',[['Flat White',1.9],['Iced Pistachio Latte',2.4]],[['Shortbread',1.4],['Tiramisu',2.9]],[3,0]]
+];
+
+
+/* ================= PAYMENT SETTINGS =================
+   Nothing is charged until these are connected.
+   - applePay / card : put a function here that receives the order and starts the real payment
+                       (Apple Pay needs a merchant ID + a payment provider; card needs a hosted gateway).
+   - whatsapp        : café WhatsApp number with country code, digits only (e.g. '97312345678').
+                       When set, "Cash" orders open a ready-made WhatsApp message to the café. */
+const PAYMENT={applePay:null,card:null,whatsapp:''};
+
+/* ================= ARABIC CONTENT ================= */
+const BOOKS_AR=[
+['إليانور أوليفانت بخير تماماً','غيل هانيمان','روايات','قصة طريفة ودافئة عن إيجاد الفرح في الأشياء الصغيرة.'],
+['التشتّي (Wintering)','كاثرين ماي','العناية بالنفس','دليل لطيف للراحة خلال المواسم الصعبة.'],
+['كتاب الراحة','مات هيغ','العناية بالنفس','ملاحظات قصيرة ولطيفة تفتحها في الأيام الثقيلة.'],
+['المطبخ','بانانا يوشيموتو','روايات','رواية هادئة وناعمة عن الحزن والطعام والشفاء.'],
+['رجل اسمه أوف','فريدريك باكمان','روايات','جار متجهّم يفتح قلبه للناس شيئاً فشيئاً.'],
+['ناس قلقون','فريدريك باكمان','روايات','سطو فاشل يتحوّل إلى قصة عن اللطف.'],
+['الخيميائي','باولو كويلو','إلهام','حكاية عن اتباع طريقك الخاص.'],
+['غير مروّضة','غلينون دويل','مذكرات','مذكرات عن الإصغاء لصوتك الداخلي.'],
+['العادات الذرية','جيمس كلير','تطوير الذات','خطوات صغيرة تصنع تغييراً كبيراً يدوم.'],
+['مكتبة منتصف الليل','مات هيغ','روايات','كل حياة كان يمكن أن تعيشها، رفّاً بعد رفّ.'],
+['عالم صوفي','يوستين غاردر','فلسفة','أسئلة كبيرة تتحوّل إلى مغامرة.'],
+['رسائل إلى شاعر شاب','راينر ماريا ريلكه','إلهام','رسائل هادئة عن الصبر والإبداع.']
+];
+const CAT_AR={'Fiction':'روايات','Self-care':'العناية بالنفس','Inspiration':'إلهام','Memoir':'مذكرات','Self-growth':'تطوير الذات','Philosophy':'فلسفة'};
+
+const WS_AR=[
+['ليلة الكتابة اليومية','اكتب بحرية مع أفكار موجّهة وموسيقى هادئة.','الخميس 8 أبريل 2027','7:00 م'],
+['نادي كتاب سول توك','اقرأوا كتاباً واحداً وتشاركوا الحديث عنه.','السبت 17 أبريل 2027','5:00 م'],
+['ساعة قراءة هادئة','قراءة صامتة مع الشاي وإضاءة ناعمة.','الأربعاء 5 مايو 2027','6:30 م'],
+['حلقة الكتابة الإبداعية','حوّل شعوراً إلى قصة قصيرة.','السبت 22 مايو 2027','4:00 م']
+];
+
+/* [name, tagline, book blurb, [drinks], [desserts]] */
+const MOODS_AR=[
+['سعيد','خلّ البهجة مستمرة.','خفيف وذكي ودافئ، يرافق مزاجك الجميل.',['لاتيه فانيلا','ماتشا الفراولة المثلجة'],['كوكيز','تشيز كيك الفراولة']],
+['حزين','كن لطيفاً مع نفسك.','ملاحظات قصيرة ولطيفة تفتحها في أي مكان حين تثقل الأيام.',['شوكولاتة ساخنة','موكا كراميل مثلجة'],['براوني','بودينغ التمر الدافئ']],
+['متوتر','خذ نفساً عميقاً.','يمنحك الإذن بأن تبطئ دون شعور بالذنب.',['شاي البابونج بالعسل','ليمونادة اللافندر المثلجة'],['بسكويت اللوز','تارت الليمون']],
+['مرتاح','ابقَ في هذا الهدوء.','رواية هادئة تغوص فيها بالسرعة التي تحبها.',['شاي حليب بالزعفران','شاي الخوخ المثلج'],['مادلين','شريحة كيكة الورد']],
+['متحمّس','لنستثمر هذه الطاقة.','خطوات عملية لتحويل الطاقة إلى عادات تدوم.',['دبل إسبريسو','سبانش لاتيه مثلج'],['لوح البروتين','كيكة الجزر']],
+['وحيد','لستَ وحدك هنا.','قصة عن كيف يصبح الغرباء أهلك.',['شاي كرك','لاتيه القرفة المثلج'],['كوكيز التمر','بودينغ التوفي اللزج']],
+['فضولي','اتبع السؤال.','بين الحياة والموت، سؤال «ماذا لو؟» لا ينتهي.',['قهوة بالهيل','كولد برو بالبرتقال المثلج'],['كوكيز الفستق','تشيز كيك البقلاوة']],
+['أبحث عن إلهام','شيء جديد في الطريق.','حكاية تدفعك نحو طريقك الخاص.',['فلات وايت','لاتيه الفستق المثلج'],['شورت بريد','تيراميسو']]
+];
+
+const Q_AR=[
+/* سعيد */
+[
+['ما الذي يجعل قلبك خفيفاً اليوم؟',['فرحة صغيرة هادئة','موجة حماس كبيرة']],
+['مع من تحب أن تشارك هذه السعادة؟',['سأبقيها قريبة مني','مع كل من حولي']],
+['كم تريد أن يدوم هذا الشعور الجميل؟',['بقدر حلوى صغيرة','طوال العصر']],
+['أي قصة تناسب ابتسامتك؟',['شيء خفيف ودافئ','شيء مليء بالأمل يجعلني أتساءل']]
+],
+/* حزين */
+[
+['كيف يبدو قلبك الآن؟',['ثقيل ومتعب','مضطرب ويتوق للحركة']],
+['ما الذي سيساعدك أكثر اليوم؟',['مساحة لأكون مع مشاعري','شخص لطيف بجانبي']],
+['كم من الوقت تريد أن تمنحه لنفسك؟',['نفَس قصير ثم أعود للحياة','بقدر ما أحتاج']],
+['ماذا تحتاج من كتاب الآن؟',['كلمات قصيرة ولطيفة أتمسّك بها','قصة تفهم الحزن والشفاء']]
+],
+/* متوتر */
+[
+['ماذا يفعل عقلك الآن؟',['يدور ومُنهَك','يركض لكنني أريد أن أعيد تركيزي']],
+['ما الذي يخفف حِملك؟',['الصمت ووقت للتفكير','أن أتحدث مع أحد']],
+['كم من الوقت تستطيع أن تمنحه لنفسك؟',['بضع دقائق لأتنفس','استراحة طويلة وبطيئة']],
+['ما الذي سيلطّف يومك؟',['إذن بالتمهّل دون شعور بالذنب','رسائل هادئة عن الصبر']]
+],
+/* مرتاح */
+[
+['كيف يبدو هدوؤك اليوم؟',['عميق ونعسان','خفيف ومنتبه']],
+['من جزء من هذه اللحظة الهادئة؟',['أنا فقط','صديق هادئ مثلي']],
+['بأي بطء تريد أن تتحرك؟',['رشفة هادئة فقط','ساعات بلا أي التزام']],
+['ماذا تحب أن تقرأ في هذا السكون؟',['رواية هادئة أغوص فيها','أسئلة كبيرة أتأمل فيها']]
+],
+/* متحمّس */
+[
+['أي نوع من الطاقة يرتفع داخلك؟',['دافع ثابت ومركّز','سريع وملتهب']],
+['من سيساعدك على الذهاب أبعد؟',['أنا، بتركيز عميق','أناس يحلمون معي']],
+['كم من الوقت لديك لأهدافك؟',['جهد سريع ومكثّف','عصر كامل للبناء']],
+['ماذا تريد من كتاب اليوم؟',['خطوات عملية أبدأ بها الآن','قصة جريئة عن الإصغاء لنفسي']]
+],
+/* وحيد */
+[
+['كيف تبدو الوحدة اليوم؟',['هادئة وناعمة','حادة ومضطربة']],
+['ما الذي سيدفّئ قلبك أكثر؟',['لحظة أشعر فيها بالبيت داخل نفسي','وجه ودود يشاركني الطاولة']],
+['كم من يومك تريد أن تقضيه هنا؟',['زيارة قصيرة','وقتاً كافياً لأشعر أنني جزء من شيء']],
+['ماذا تأمل أن يمنحك الكتاب؟',['قصة عن العثور على أهلي','دليل لطيف لأكون في بيتي مع نفسي']]
+],
+/* فضولي */
+[
+['ماذا يطارد عقلك اليوم؟',['لغز هادئ أقلّبه ببطء','سؤال مثير يجب أن ألحق به الآن']],
+['كيف تحب أن تستكشف الأفكار؟',['وحدي، غارقاً في التفكير','في حوار مع الآخرين']],
+['إلى أي مدى تريد أن تتجول؟',['اكتشاف سريع واحد','عصر كامل من التأمل']],
+['أي نوع من القصص ينادي عليك؟',['«ماذا لو؟» تُذهل العقل','أسئلة كبيرة تتحول إلى مغامرة']]
+],
+/* أبحث عن إلهام */
+[
+['كيف تشعر بحاجتك للإلهام؟',['شوق هادئ','شرارة جاهزة للاشتعال']],
+['أين يجدك الإلهام عادةً؟',['في صمتي','بين الحالمين الآخرين']],
+['كم من الوقت ستمنح أفكارك؟',['لحظة قصيرة لأدوّن شيئاً','وقتاً كافياً لتنمو']],
+['أي كلمات ستحرّكك؟',['حكاية تشير إلى طريقي','رسائل هادئة عن الإبداع وإيجاد صوتي']]
+]
+];
+
+const ALT_AR=[
+'أملٌ على شكل «ماذا لو؟» يبقى معك بعد الصفحة الأخيرة.',
+'قصة هادئة عن الحزن والشفاء، تُروى بلطف.',
+'رسائل هادئة عن الصبر تبطّئ أفكارك.',
+'أسئلة كبيرة تتأمل فيها بإيقاعك البطيء.',
+'مذكرات جريئة عن الإصغاء لنفسك والتصرف بناءً عليه.',
+'دليل لطيف لتكون مع نفسك في المواسم الهادئة.',
+'أسئلة كبيرة تتحول إلى مغامرة للفضوليين.',
+'رسائل هادئة عن الصبر والإبداع وإيجاد صوتك.'
+];
+
+/* ================= INTERFACE TEXT ================= */
+const T={
+en:{
+title:'SoulTalk Books Café · Your Mood, Your Choice',
+home:'Home',mood:'Mood',shop:'Shop',workshops:'Workshops',about:'About',contact:'Contact',reviews:'Reviews',
+cartn:n=>`Cart (${n})`,
+h_eyebrow:'Books · Drinks · Desserts · Workshops',h_title:'Your Mood, Your Choice.',
+h_lead:'SoulTalk is a books café in Janabiyah, Bahrain. Tell us how you feel, and we’ll match you with a book, a drink, a dessert and a workshop.',
+h_btn1:'Discover Your Mood',h_btn2:'Visit the shop',
+h_c1k:'Shop',h_c1h:'Books for every feeling',h_c1p:'Browse, search and order online.',
+h_c2k:'Workshops',h_c2h:'Learn, write, connect',h_c2p:'Join an upcoming session.',
+h_c3k:'About',h_c3h:'More than a café',h_c3p:'Our story and our space.',
+m_eyebrow:'Mood finder',m_h:'How are you feeling?',m_lead:'Pick the mood that feels closest right now.',
+s_eyebrow:'Online bookstore',s_h:'The SoulTalk Shelf',s_ph:'Search by title, author or category',
+az_label:'Browse by letter',azall:'All books',
+w_eyebrow:'Workshops & events',w_h:'Upcoming this season',
+a_eyebrow:'About us',a_h:'A place to pause, grow and belong.',
+a_lead:'SoulTalk is a Bahraini books café that combines books, drinks, desserts, workshops and a relaxing atmosphere. It is a place for reading, relaxation, personal growth, belonging and meaningful connections.',
+a1h:'Not an ordinary café',a1p:'Every drink and dessert comes with a book to match your day.',
+a2h:'Not an ordinary bookstore',a2p:'We recommend by mood, not by bestseller list.',
+a3h:'A community',a3p:'Workshops and events that bring readers together.',
+c_eyebrow:'Visit us',c_h:'Contact & location',c_name:'SoulTalk Books Café',c_loc:'Janabiyah, Bahrain',
+c_hours:'Opening hours: [add hours here]<br>Phone / WhatsApp: [add number here]',
+c_map:'Open in Google Maps',c_hi_h:'Come say hello',c_hi_p:'Scan the QR code in the café, pick your mood, and let us surprise you.',
+f_1:'SoulTalk Books Café · Janabiyah, Bahrain',f_2:'Your Mood, Your Choice.',
+qhead:(n,m)=>`Question ${n} of 4 · ${m}`,back:'← Back',
+yourpick:(e,m)=>`${e} ${m}: your SoulTalk pick`,
+book:'Book',drink:'Drink',dessert:'Dessert',workshop:'Workshop',
+add:'Add to cart',added:'Added ✓',see:'See details',again:'Try another mood',
+drink_e:'A bright, energising choice.',drink_c:'Warm and comforting.',
+dess_e:'Something to savour while you stay.',dess_q:'Perfect for a quick stop.',
+all:'All',instock:'In stock',outstock:'Out of stock',
+nobooks:'No books found. Try another search.',nobooks_l:c=>`No books start with “${c}”.`,
+incart:n=>`In cart: ${n}`,toast_add:x=>`Added to cart: ${x}`,
+yourcart:'Your cart',remove:'Remove',items:'Items',total:'Total',
+empty:'Your cart is empty.',emptyp:'Add a book to start your order.',
+checkout:'Checkout',gate:'Payment gateway (for example Benefit Pay or card) will be connected here.',
+payhow:'Choose a payment method',
+pm_apple:'Apple Pay',pm_apple_d:'Pay quickly with your iPhone or Apple Watch',
+pm_cash:'Cash',pm_cash_d:'Pay in cash at the café',
+pm_card:'Pay by Card',pm_card_d:'Credit or debit card',
+st_apple:'Apple Pay is not connected yet, so no payment will be taken. It needs an Apple Pay merchant ID and a payment provider.',
+st_card:'Card payment is not connected yet, so no payment will be taken. It needs a payment gateway (for example Benefit Pay, Tap, PayTabs or Stripe).',
+st_cash:'You will pay in cash at the café.',
+place:'Place order',backcart:'Back to cart',pickpay:'Please choose a payment method first.',
+cash_nowa:'Cash selected. Sending orders is not connected yet, so no order was placed and no payment was taken.',
+cash_wa:'Your order message is ready in WhatsApp. Send it to the café to confirm, and pay in cash.',
+cash_wa_head:'SoulTalk order',
+free:'Free',seats:n=>`${n} seats left`,register:'Register',registered:'Registered ✓',
+r_eyebrow:'Reviews',r_h:'What readers say',r_lead:'Share your experience, like other comments or reply to them.',
+r_write:'Write a review',r_name:'Your name (optional)',r_text:'Write your comment here…',r_post:'Post',
+r_note:'Demo: reviews are saved in this browser only.',
+r_empty:'No reviews yet. Be the first to write one!',r_count:n=>`Reviews (${n})`,
+r_reply:n=>n?`Reply (${n})`:'Reply',r_rtext:'Write your reply…',r_send:'Send reply',r_cancel:'Cancel',
+r_guest:'Guest',r_err:'Please write a comment first.',r_ok:'Posted ✓',r_like:'Like',r_dislike:'Dislike'
+},
+ar:{
+title:'مقهى سول توك للكتب · مزاجك، اختيارك',
+home:'الرئيسية',mood:'المزاج',shop:'المتجر',workshops:'الورش',about:'من نحن',contact:'تواصل معنا',reviews:'التقييمات',
+cartn:n=>`السلة (${n})`,
+h_eyebrow:'كتب · مشروبات · حلويات · ورش',h_title:'مزاجك، اختيارك.',
+h_lead:'سول توك مقهى كتب في الجنبية، البحرين. أخبرنا كيف تشعر، وسنختار لك كتاباً ومشروباً وحلوى وورشة تناسب مزاجك.',
+h_btn1:'اكتشف مزاجك',h_btn2:'زر المتجر',
+h_c1k:'المتجر',h_c1h:'كتب لكل شعور',h_c1p:'تصفّح وابحث واطلب عبر الإنترنت.',
+h_c2k:'الورش',h_c2h:'تعلّم، اكتب، تواصل',h_c2p:'انضم إلى جلسة قادمة.',
+h_c3k:'من نحن',h_c3h:'أكثر من مقهى',h_c3p:'قصتنا ومكاننا.',
+m_eyebrow:'مكتشف المزاج',m_h:'كيف تشعر؟',m_lead:'اختر المزاج الأقرب لك الآن.',
+s_eyebrow:'المكتبة الإلكترونية',s_h:'رفّ سول توك',s_ph:'ابحث بالعنوان أو المؤلف أو التصنيف',
+az_label:'تصفّح حسب الحرف (A–Z)',azall:'كل الكتب',
+w_eyebrow:'الورش والفعاليات',w_h:'قادم هذا الموسم',
+a_eyebrow:'من نحن',a_h:'مكان للتوقف والنمو والانتماء.',
+a_lead:'سول توك مقهى كتب بحريني يجمع بين الكتب والمشروبات والحلويات والورش وأجواء مريحة. مكان للقراءة والاسترخاء والنمو الشخصي والانتماء والعلاقات الهادفة.',
+a1h:'ليس مقهى عادياً',a1p:'كل مشروب وحلوى يأتي مع كتاب يناسب يومك.',
+a2h:'ليس مكتبة عادية',a2p:'نرشّح الكتب حسب المزاج، لا حسب قوائم الأكثر مبيعاً.',
+a3h:'مجتمع',a3p:'ورش وفعاليات تجمع القرّاء معاً.',
+c_eyebrow:'زورونا',c_h:'التواصل والموقع',c_name:'مقهى سول توك للكتب',c_loc:'الجنبية، البحرين',
+c_hours:'ساعات العمل: [أضف الساعات هنا]<br>الهاتف / واتساب: [أضف الرقم هنا]',
+c_map:'افتح في خرائط جوجل',c_hi_h:'تعال وألقِ التحية',c_hi_p:'امسح رمز QR في المقهى، اختر مزاجك، ودعنا نفاجئك.',
+f_1:'مقهى سول توك للكتب · الجنبية، البحرين',f_2:'مزاجك، اختيارك.',
+qhead:(n,m)=>`السؤال ${n} من 4 · ${m}`,back:'→ رجوع',
+yourpick:(e,m)=>`${e} ${m}: اختيار سول توك لك`,
+book:'كتاب',drink:'مشروب',dessert:'حلوى',workshop:'ورشة',
+add:'أضف إلى السلة',added:'تمت الإضافة ✓',see:'عرض التفاصيل',again:'جرّب مزاجاً آخر',
+drink_e:'اختيار منعش ومليء بالطاقة.',drink_c:'دافئ ومريح.',
+dess_e:'شيء تستمتع به أثناء جلوسك.',dess_q:'مثالي لتوقف سريع.',
+all:'الكل',instock:'متوفر',outstock:'نفد من المخزون',
+nobooks:'لا توجد كتب. جرّب بحثاً آخر.',nobooks_l:c=>`لا توجد كتب تبدأ بحرف «${c}».`,
+incart:n=>`في السلة: ${n}`,toast_add:x=>`تمت الإضافة إلى السلة: ${x}`,
+yourcart:'سلتك',remove:'إزالة',items:'عدد الكتب',total:'المجموع',
+empty:'سلتك فارغة.',emptyp:'أضف كتاباً لتبدأ طلبك.',
+checkout:'إتمام الطلب',gate:'سيتم ربط بوابة الدفع (مثل بنفت باي أو البطاقة) هنا.',
+payhow:'اختر طريقة الدفع',
+pm_apple:'آبل باي',pm_apple_d:'ادفع بسرعة بآيفون أو ساعة آبل',
+pm_cash:'نقداً',pm_cash_d:'ادفع نقداً في المقهى',
+pm_card:'الدفع بالبطاقة',pm_card_d:'بطاقة ائتمان أو خصم',
+st_apple:'آبل باي غير مربوط بعد، لذلك لن يتم سحب أي مبلغ. يحتاج إلى معرّف تاجر Apple Pay ومزوّد دفع.',
+st_card:'الدفع بالبطاقة غير مربوط بعد، لذلك لن يتم سحب أي مبلغ. يحتاج إلى بوابة دفع (مثل بنفت باي أو Tap أو PayTabs أو Stripe).',
+st_cash:'ستدفع نقداً في المقهى.',
+place:'تأكيد الطلب',backcart:'العودة إلى السلة',pickpay:'يرجى اختيار طريقة دفع أولاً.',
+cash_nowa:'تم اختيار الدفع نقداً. إرسال الطلبات غير مربوط بعد، لذلك لم يُسجَّل أي طلب ولم يتم سحب أي مبلغ.',
+cash_wa:'رسالة طلبك جاهزة في واتساب. أرسلها للمقهى لتأكيد الطلب، وادفع نقداً.',
+cash_wa_head:'طلب سول توك',
+free:'مجاني',seats:n=>`${n} مقعد متبقٍ`,register:'سجّل',registered:'تم التسجيل ✓',
+r_eyebrow:'التقييمات',r_h:'ماذا يقول القرّاء',r_lead:'شاركنا تجربتك، وأعجب بتعليقات الآخرين أو ردّ عليها.',
+r_write:'اكتب تقييماً',r_name:'اسمك (اختياري)',r_text:'اكتب تعليقك هنا…',r_post:'نشر',
+r_note:'تجريبي: تُحفظ التقييمات في هذا المتصفح فقط.',
+r_empty:'لا توجد تقييمات بعد. كن أول من يكتب!',r_count:n=>`التقييمات (${n})`,
+r_reply:n=>n?`ردّ (${n})`:'ردّ',r_rtext:'اكتب ردّك…',r_send:'إرسال الرد',r_cancel:'إلغاء',
+r_guest:'ضيف',r_err:'اكتب تعليقك أولاً.',r_ok:'تم النشر ✓',r_like:'أعجبني',r_dislike:'لم يعجبني'
+}
+};
+
+const $=s=>document.querySelector(s);
+
+/* ---------- language ---------- */
+let lang='en';
+try{lang=localStorage.getItem('soultalk-lang')==='ar'?'ar':'en'}catch(e){}
+const AR=()=>lang==='ar';
+const t=(k,...a)=>{
+const v=(T[lang][k]!==undefined?T[lang][k]:T.en[k]);
+return typeof v==='function'?v(...a):v;
+};
+const bd=n=>(AR()?'د.ب ':'BD ')+n.toFixed(3);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* localized book info (English title is kept as a small sub-line in Arabic) */
+function bkL(i){
+const b=BOOKS[i];
+if(!AR())return{title:b[0],author:b[1],cat:b[2],blurb:b[6],sub:''};
+const a=BOOKS_AR[i];
+return{title:a[0],author:a[1],cat:a[2],blurb:a[3],sub:b[0]};
+}
+const catL=c=>AR()?(CAT_AR[c]||c):c;
+
+const savedState=(()=>{
+try{return JSON.parse(localStorage.getItem('soultalk-state')||'{}')}
+catch(e){return {}}
+})();
+
+const cart=savedState.cart||{};
+let cat='All',letter='All',reg=savedState.reg||{};
+let pay=savedState.pay||'',coOpen=false,cartMsg='';
+
+function saveState(){
+try{
+localStorage.setItem('soultalk-state',JSON.stringify({cart,reg,pay}));
+}catch(e){}
+}
+
+function cover(i){
+const b=BOOKS[i];
+return `<div class="cover ${i%2?'s':''}">${b[0]}<img alt="Cover of ${b[0]}" loading="lazy" src="https://covers.openlibrary.org/b/isbn/${b[5]}-M.jpg?default=false" onerror="this.remove()"></div>`;
+}
+
+let toastTimer;
+function toast(msg){
+const el=$('#toast');
+el.textContent=msg;
+el.classList.add('on');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>el.classList.remove('on'),1800);
+}
+
+function route(){
+const h=(location.hash||'#home').slice(1);
+const id=document.getElementById(h)&&document.getElementById(h).classList.contains('page')?h:'home';
+
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+document.querySelectorAll('#nav a:not(.cartb)').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
+window.scrollTo(0,0);
+}
+
+window.addEventListener('hashchange',route);
+
+let st={s:0,m:null,a:[]};
+const Q=[
+/* Happy */
+[
+['What is making your heart feel light today?',['A small, quiet joy','A big burst of excitement']],
+['Who would you love to share this happiness with?',['I’ll keep it close to myself','Everyone around me']],
+['How long do you want this good feeling to last?',['Just long enough for a little treat','The whole afternoon']],
+['What kind of story matches your smile?',['Something light and warm','Something hopeful that makes me wonder']]
+],
+/* Sad */
+[
+['What does your heart feel like right now?',['Heavy and tired','Restless and aching to move']],
+['What would help you most today?',['Space to be with my feelings','A gentle person beside me']],
+['How much time do you want to give yourself?',['A short breath, then back to life','As long as I need']],
+['What do you need from a book right now?',['Short, kind words to hold on to','A story that understands grief and healing']]
+],
+/* Stressed */
+[
+['What is your mind doing right now?',['Spinning and exhausted','Racing, but I want to refocus']],
+['What would ease your load?',['Silence and time to think','Talking it out with someone']],
+['How much time can you give to yourself?',['A few minutes to breathe','A long, slow break']],
+['What would soften today for you?',['Permission to slow down without guilt','Calm letters about patience']]
+],
+/* Relaxed */
+[
+['How does your calm feel today?',['Deep and sleepy','Light and awake']],
+['Who is part of this peaceful moment?',['Only me','A friend who is calm too']],
+['How slowly do you want to move?',['Just a quiet sip','Hours with nothing to do']],
+['What would you like to read in this stillness?',['A quiet novel to sink into','Big questions to wonder about']]
+],
+/* Motivated */
+[
+['What kind of energy is rising in you?',['Steady, focused drive','Fast and fiery']],
+['Who would help you go further?',['Myself, in deep focus','People who dream with me']],
+['How much time do you have for your goals?',['A quick burst of effort','A full afternoon to build']],
+['What do you want from a book today?',['Practical steps to start now','A bold story about listening to myself']]
+],
+/* Lonely */
+[
+['How does the loneliness feel today?',['Quiet and soft','Sharp and restless']],
+['What would warm your heart most?',['A moment to feel at home within myself','A kind face to share the table']],
+['How much of your day do you want to spend here?',['A short visit','Long enough to feel part of something']],
+['What do you hope a book gives you?',['A story about finding my people','A gentle guide to being at home in myself']]
+],
+/* Curious */
+[
+['What is your mind chasing today?',['A quiet mystery I turn over slowly','A thrilling question I must chase now']],
+['How do you like to explore ideas?',['Alone, deep in thought','In conversation with others']],
+['How far do you want to wander?',['One quick discovery','A whole afternoon of wondering']],
+['What kind of story calls to you?',['A mind-bending “what if?”','Big questions turned into an adventure']]
+],
+/* Looking for inspiration */
+[
+['How does your need for inspiration feel?',['A quiet longing','A spark ready to ignite']],
+['Where does inspiration usually find you?',['In my own silence','In the company of other dreamers']],
+['How much time will you give your ideas?',['A short moment to jot something down','Long enough to let them grow']],
+['What kind of words would move you?',['A fable that points to my path','Calm letters about creativity and finding my voice']]
+]
+];
+
+const ALT=[
+[9,'A hopeful “what if?” that stays with you after the last page.'],
+[3,'A quiet story about grief and healing, told gently.'],
+[11,'Calm letters about patience that slow your thoughts down.'],
+[10,'Big questions to wonder about at your own slow pace.'],
+[7,'A bold memoir about listening to yourself and acting on it.'],
+[1,'A gentle guide to being with yourself through quiet seasons.'],
+[10,'Big questions turned into an adventure for curious minds.'],
+[11,'Calm letters about patience, creativity and finding your voice.']
+];
+
+function mood(){
+$('#steps').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<=st.s?'on':''}"></i>`).join('');
+const el=$('#mbody');
+const MD=i=>AR()?MOODS_AR[i]:MOODS[i];   /* name, tagline, ... in current language */
+
+if(st.s===0){
+el.innerHTML=`<p class="lead">${t('m_lead')}</p><div class="grid g3">`+
+MOODS.map((m,i)=>`<button class="card mood" data-i="${i}"><div class="e">${m[1]}</div><b>${MD(i)[0]}</b><span>${MD(i)[1]}</span></button>`).join('')+'</div>';
+
+el.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{
+st.m=+b.dataset.i;st.s=1;mood();
+});
+}
+else if(st.s<=4){
+const q=(AR()?Q_AR:Q)[st.m][st.s-1];
+el.innerHTML=`<p class="k">${t('qhead',st.s,MD(st.m)[0])}</p><h3 style="font-size:24px;margin:6px 0">${q[0]}</h3><div class="opts">`+
+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+
+`</div><button class="btn alt sm" id="back">${t('back')}</button>`;
+
+el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+st.a[st.s-1]=+b.dataset.i;st.s++;mood();
+});
+$('#back').onclick=()=>{st.s--;mood()};
+}
+else{
+const m=MOODS[st.m],[e,c,tt,r]=st.a,bi=r?ALT[st.m][0]:m[3],bk=BOOKS[bi],w=WS[m[7][c]];
+const bw=AR()?(r?ALT_AR[st.m]:MOODS_AR[st.m][2]):(r?ALT[st.m][1]:m[4]);
+const dr=AR()?[MOODS_AR[st.m][3][e],m[5][e][1]]:m[5][e];
+const ds=AR()?[MOODS_AR[st.m][4][tt],m[6][tt][1]]:m[6][tt];
+const wl=AR()?WS_AR[m[7][c]]:w;
+const bl=bkL(bi);
+
+el.innerHTML=`
+<h3 style="font-size:26px;margin:0 0 4px">${t('yourpick',m[1],MD(st.m)[0])}</h3>
+<p class="lead" style="margin-bottom:16px">${MD(st.m)[1]}</p>
+<div class="grid g2">
+<div class="card rec">${cover(bi)}<div><div class="k">${t('book')}</div><h3>${bl.title}</h3><p>${bl.author}. ${bw}</p><span class="pr">${bd(bk[3])}</span><br><button class="btn sm" id="add">${t('add')}</button></div></div>
+<div class="card rec"><div class="ph">☕</div><div><div class="k">${t('drink')}</div><h3>${dr[0]}</h3><p>${e?t('drink_e'):t('drink_c')}</p><span class="pr">${bd(dr[1])}</span></div></div>
+<div class="card rec"><div class="ph">🍰</div><div><div class="k">${t('dessert')}</div><h3>${ds[0]}</h3><p>${tt?t('dess_e'):t('dess_q')}</p><span class="pr">${bd(ds[1])}</span></div></div>
+<div class="card rec"><div class="ph">${w[6]}</div><div><div class="k">${t('workshop')}</div><h3>${wl[0]}</h3><p>${wl[1]}<br>${wl[2]} · ${wl[3]}</p><a class="btn sm" href="#workshops">${t('see')}</a></div></div>
+</div>
+<p style="margin-top:20px"><button class="btn alt" id="again">${t('again')}</button></p>`;
+
+$('#add').onclick=()=>{
+addCart(bi);
+$('#add').textContent=t('added');
+};
+$('#again').onclick=()=>{st={s:0,m:null,a:[]};mood()};
+}
+}
+
+/* ================= CART ================= */
+function addCart(i){
+cart[i]=(cart[i]||0)+1;
+draw();
+toast(t('toast_add',bkL(i).title));
+}
+
+function orderInfo(){
+const ids=Object.keys(cart).filter(i=>BOOKS[i]&&cart[i]>0);
+return{
+method:pay,
+items:ids.map(i=>({title:BOOKS[i][0],qty:cart[i],price:BOOKS[i][3]})),
+total:ids.reduce((s,i)=>s+cart[i]*BOOKS[i][3],0)
+};
+}
+
+const payStatus=k=>k==='apple'?(PAYMENT.applePay?'':t('st_apple')):k==='card'?(PAYMENT.card?'':t('st_card')):k==='cash'?t('st_cash'):'';
+
+function placeOrder(){
+const note=(msg,bad)=>{const n=$('#pnote');n.textContent=msg;n.classList.toggle('bad',!!bad)};
+if(!pay){note(t('pickpay'),true);return}
+const o=orderInfo();
+if(pay==='apple'){
+if(typeof PAYMENT.applePay==='function')PAYMENT.applePay(o);else note(t('st_apple'),true);
+return;
+}
+if(pay==='card'){
+if(typeof PAYMENT.card==='function')PAYMENT.card(o);else note(t('st_card'),true);
+return;
+}
+/* cash */
+if(PAYMENT.whatsapp){
+const lines=[t('cash_wa_head')+' ('+t('pm_cash')+')',...o.items.map(x=>`- ${x.title} × ${x.qty} = BD ${(x.qty*x.price).toFixed(3)}`),'Total: BD '+o.total.toFixed(3)];
+window.open('https://wa.me/'+PAYMENT.whatsapp+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
+Object.keys(cart).forEach(k=>delete cart[k]);
+coOpen=false;cartMsg=t('cash_wa');
+draw();
+}else{
+note(t('cash_nowa'),false);
+}
+}
+
+function draw(){
+saveState();
+const q=$('#q').value.trim().toLowerCase();
+const cats=['All',...new Set(BOOKS.map(b=>b[2]))];
+
+$('#cats').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c==='All'?t('all'):catL(c)}</button>`).join('');
+$('#cats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+cat=b.dataset.c;draw();
+});
+
+/* A–Z filter (always English letters, matched against the English title) */
+const have=new Set(BOOKS.map(b=>b[0][0].toUpperCase()));
+$('#az').innerHTML=`<button class="chip ${letter==='All'?'on':''}" data-l="All">${t('azall')}</button>`+
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button class="chip ${letter===c?'on':''} ${have.has(c)?'':'none'}" data-l="${c}">${c}</button>`).join('');
+$('#az').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
+letter=(b.dataset.l===letter)?'All':b.dataset.l;draw();
+});
+
+const list=BOOKS.map((b,i)=>[b,i]).filter(([b,i])=>{
+const hay=(b[0]+' '+b[1]+' '+b[2]+' '+BOOKS_AR[i].join(' ')).toLowerCase();
+return(cat==='All'||b[2]===cat)&&(letter==='All'||b[0][0].toUpperCase()===letter)&&hay.includes(q);
+});
+
+$('#books').innerHTML=list.map(([b,i])=>{
+const l=bkL(i);
+return `
+<div class="card bk">${cover(i)}<div>
+<span class="pill">${l.cat}</span>
+<h3>${l.title}</h3>
+${l.sub?`<div class="note en">${l.sub}</div>`:''}
+<div class="note">${l.author}</div>
+<p>${l.blurb}</p>
+<span class="pr">${bd(b[3])} · ${b[4]?t('instock'):t('outstock')}</span>${cart[i]?`<span class="incart">${t('incart',cart[i])}</span>`:''}<br>
+${b[4]?`<button class="btn sm" data-a="${i}">${t('add')}</button>`:''}
+</div></div>`;
+}).join('')||`<p>${letter!=='All'&&!q&&cat==='All'?t('nobooks_l',letter):t('nobooks')}</p>`;
+
+$('#books').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>addCart(b.dataset.a));
+
+/* cart */
+const ids=Object.keys(cart).filter(i=>BOOKS[i]&&cart[i]>0);
+const n=ids.reduce((s,i)=>s+cart[i],0);
+const tot=ids.reduce((s,i)=>s+cart[i]*BOOKS[i][3],0);
+if(!n)coOpen=false;
+
+$('#cn').textContent=t('cartn',n);
+
+const payOpts=[['apple','📱'],['cash','💵'],['card','💳']];
+const checkout=coOpen?`
+<div class="co">
+<h3 style="margin:0">${t('payhow')}</h3>
+<div class="pay" role="radiogroup" aria-label="${t('payhow')}">
+${payOpts.map(([k,ic])=>`<label class="pm ${pay===k?'on':''}"><input type="radio" name="pay" value="${k}" ${pay===k?'checked':''}><span class="pi">${ic}</span><span><b>${t('pm_'+k)}</b><span class="note">${t('pm_'+k+'_d')}</span></span></label>`).join('')}
+</div>
+<div class="note pnote" id="pnote" role="status">${pay?payStatus(pay):''}</div>
+<button class="btn" id="place">${t('place')}</button>
+<button class="btn alt" id="coback">${t('backcart')}</button>
+</div>`:`<button class="btn" id="co">${t('checkout')}</button><p class="note" id="cm">${t('gate')}</p>`;
+
+$('#cart').innerHTML=n?
+`<h3 style="margin-top:0">${t('yourcart')}</h3>`+
+ids.map(i=>`<div class="l"><span>${bkL(i).title} × ${cart[i]}</span><span class="qty"><button class="chip" data-m="${i}" aria-label="−">−</button><b>${cart[i]}</b><button class="chip" data-p="${i}" aria-label="+">+</button> ${bd(cart[i]*BOOKS[i][3])} <button class="chip" data-r="${i}">${t('remove')}</button></span></div>`).join('')+
+`<p><b>${t('items')}: ${n} · ${t('total')}: ${bd(tot)}</b></p>`+checkout:
+`${cartMsg?`<p class="note" id="cartmsg">${cartMsg}</p>`:''}<b>${t('empty')}</b><p class="note">${t('emptyp')}</p>`;
+
+if(n)cartMsg='';
+
+const cr=$('#cart');
+cr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+const i=b.dataset.m;cart[i]--;if(cart[i]<=0)delete cart[i];draw();
+});
+cr.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+cart[b.dataset.p]++;draw();
+});
+cr.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+delete cart[b.dataset.r];draw();
+});
+
+if(n){
+if(coOpen){
+cr.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=()=>{
+pay=r.value;saveState();
+cr.querySelectorAll('.pm').forEach(l=>l.classList.toggle('on',l.querySelector('input').value===pay));
+const pn=$('#pnote');pn.textContent=payStatus(pay);pn.classList.remove('bad');
+});
+$('#place').onclick=placeOrder;
+$('#coback').onclick=()=>{coOpen=false;draw()};
+}else{
+$('#co').onclick=()=>{coOpen=true;draw()};
+}
+}
+}
+
+$('#q').oninput=draw;
+
+/* cart button in the menu: go to the shop and show the cart */
+$('#cn').addEventListener('click',e=>{
+e.preventDefault();
+if(location.hash!=='#shop')location.hash='#shop';
+setTimeout(()=>$('#cart').scrollIntoView({behavior:'smooth',block:'center'}),location.hash==='#shop'?0:150);
+});
+
+function wsd(){
+saveState();
+$('#ws').innerHTML=WS.map((w,i)=>{
+const wl=AR()?WS_AR[i]:w;
+return `
+<div class="card rec"><div class="ph">${w[6]}</div><div>
+<h3>${wl[0]}</h3><p>${wl[1]}</p>
+<p class="note">${wl[2]} · ${wl[3]} · ${w[4]?bd(w[4]):t('free')} · ${t('seats',w[5]-(reg[i]?1:0))}</p>
+<button class="btn sm ${reg[i]?'ok':''}" data-w="${i}">${reg[i]?t('registered'):t('register')}</button>
+</div></div>`;
+}).join('');
+
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+reg[b.dataset.w]=!reg[b.dataset.w];wsd();
+});
+}
+
+/* ================= REVIEWS ================= */
+let RV={list:[],votes:{}};
+try{
+const r=JSON.parse(localStorage.getItem('soultalk-reviews')||'null');
+if(r&&Array.isArray(r.list))RV={list:r.list,votes:r.votes||{}};
+}catch(e){}
+function saveRV(){try{localStorage.setItem('soultalk-reviews',JSON.stringify(RV))}catch(e){}}
+
+const openR={},drafts={};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function fdate(ts){
+try{return new Date(ts).toLocaleDateString(AR()?'ar-BH-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'})}
+catch(e){return ''}
+}
+
+function rv(){
+$('#rvcount').textContent=t('r_count',RV.list.length);
+$('#rvlist').innerHTML=RV.list.length?RV.list.map(r=>{
+const v=RV.votes[r.id],d=drafts[r.id]||{name:'',text:''};
+return `<div class="card rv" data-id="${r.id}">
+<div class="rvh"><b dir="auto">${esc(r.name)}</b><span class="note">${fdate(r.ts)}</span></div>
+<p class="rvt" dir="auto">${esc(r.text)}</p>
+<div class="rva">
+<button type="button" class="chip ${v==='l'?'on':''}" data-act="like" aria-pressed="${v==='l'}" aria-label="${t('r_like')}">👍 <span class="lc">${r.likes}</span></button>
+<button type="button" class="chip ${v==='d'?'on':''}" data-act="dislike" aria-pressed="${v==='d'}" aria-label="${t('r_dislike')}">👎 <span class="dc">${r.dislikes}</span></button>
+<button type="button" class="chip" data-act="reply">${t('r_reply',r.replies.length)}</button>
+</div>
+${r.replies.length?`<div class="rps">${r.replies.map(p=>`<div class="rp"><div class="rvh"><b dir="auto">${esc(p.name)}</b><span class="note">${fdate(p.ts)}</span></div><p dir="auto">${esc(p.text)}</p></div>`).join('')}</div>`:''}
+${openR[r.id]?`<div class="rpf">
+<input type="text" maxlength="40" data-f="name" placeholder="${t('r_name')}" value="${esc(d.name)}">
+<textarea rows="2" maxlength="600" data-f="text" placeholder="${t('r_rtext')}">${esc(d.text)}</textarea>
+<button type="button" class="btn sm" data-act="send">${t('r_send')}</button>
+<button type="button" class="btn alt sm" data-act="cancel">${t('r_cancel')}</button>
+<span class="note" data-f="msg" role="status"></span>
+</div>`:''}
+</div>`;
+}).join(''):`<p class="note">${t('r_empty')}</p>`;
+}
+
+function guest(name){return(name||'').trim()||t('r_guest')}
+
+$('#rvf').addEventListener('submit',e=>{
+e.preventDefault();
+const text=$('#rvtext').value.trim(),name=guest($('#rvname').value);
+const msg=$('#rvmsg');
+if(!text){msg.textContent=t('r_err');return}
+RV.list.unshift({id:uid(),name,text,ts:Date.now(),likes:0,dislikes:0,replies:[]});
+saveRV();
+$('#rvtext').value='';
+msg.textContent=t('r_ok');
+setTimeout(()=>{if(msg.textContent===t('r_ok'))msg.textContent=''},2000);
+rv();
+});
+
+$('#rvlist').addEventListener('input',e=>{
+const f=e.target.dataset.f;if(!f)return;
+const id=e.target.closest('.rv').dataset.id;
+drafts[id]=drafts[id]||{name:'',text:''};
+drafts[id][f]=e.target.value;
+});
+
+$('#rvlist').addEventListener('click',e=>{
+const b=e.target.closest('[data-act]');if(!b)return;
+const card=b.closest('.rv'),id=card.dataset.id,r=RV.list.find(x=>x.id===id);
+if(!r)return;
+const act=b.dataset.act;
+
+if(act==='like'||act==='dislike'){
+const v=act==='like'?'l':'d',cur=RV.votes[id];
+if(cur==='l')r.likes--;
+if(cur==='d')r.dislikes--;
+if(cur===v)delete RV.votes[id];
+else{RV.votes[id]=v;v==='l'?r.likes++:r.dislikes++}
+saveRV();rv();
+}
+else if(act==='reply'){openR[id]=!openR[id];rv()}
+else if(act==='cancel'){openR[id]=false;rv()}
+else if(act==='send'){
+const d=drafts[id]||{name:'',text:''};
+if(!d.text.trim()){card.querySelector('[data-f=msg]').textContent=t('r_err');return}
+r.replies.push({id:uid(),name:guest(d.name),text:d.text.trim(),ts:Date.now()});
+delete drafts[id];openR[id]=false;
+saveRV();rv();
+}
+});
+
+/* ================= LANGUAGE SWITCH ================= */
+function applyLang(){
+document.documentElement.lang=lang;
+document.documentElement.dir=AR()?'rtl':'ltr';
+document.title=t('title');
+$('#rvmsg').textContent='';
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));
+document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+document.querySelectorAll('#lang button').forEach(b=>{
+const on=b.dataset.l===lang;
+b.classList.toggle('on',on);
+b.setAttribute('aria-pressed',on);
+});
+}
+
+function setLang(l){
+lang=l==='ar'?'ar':'en';
+try{localStorage.setItem('soultalk-lang',lang)}catch(e){}
+applyLang();mood();draw();wsd();rv();
+}
+
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* keep cart and reviews in sync if the site is open in another tab */
+window.addEventListener('storage',e=>{
+try{
+if(e.key==='soultalk-state'){
+const s=JSON.parse(e.newValue||'{}');
+Object.keys(cart).forEach(k=>delete cart[k]);
+Object.assign(cart,s.cart||{});
+draw();
+}
+if(e.key==='soultalk-reviews'){
+const r=JSON.parse(e.newValue||'null');
+if(r&&Array.isArray(r.list)){RV={list:r.list,votes:r.votes||{}};rv()}
+}
+}catch(err){}
+});
+
+applyLang();
+mood();
+draw();
+wsd();
+rv();
+route();
+</script>
+</body>
+</html>
